@@ -169,13 +169,16 @@ Item {
         card.borderSpec = Border.none()
         card.padding = popup.padding + strokeWidth
 
-        var s = silhouette.createObject(card, {
+        var host = card.parent ? card.parent : card
+        var s = silhouette.createObject(host, {
             panel: popup,
             card: card,
             seamRadius: root.seamRadius,
-            strokeWidth: root.outline ? strokeWidth : 0
+            strokeWidth: root.outline ? strokeWidth : 0,
+            detached: host !== card
         })
         if (!s) return
+        if (host !== card) s.transform = card.transform
         patched.push(popup)
 
         // While a popup is open its dismiss surface covers the bar, so bar

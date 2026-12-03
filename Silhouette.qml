@@ -12,6 +12,7 @@ Item {
     required property var card
     property int seamRadius: 12
     property int strokeWidth: 2
+    property bool detached: false
     property color fillColor: Color.popups.background
     property color strokeColor: Color.popups.border
 
@@ -22,8 +23,9 @@ Item {
     readonly property int w: card ? Math.round(card.width) : 0
     readonly property int h: card ? Math.round(card.height) : 0
 
-    x: -flare
-    y: 0
+    x: detached ? card.x - flare : -flare
+    y: detached ? card.y : 0
+    opacity: !detached || panel.open ? 1 : (panel.popoutSwitchClosing === true ? card.opacity * card.opacity : card.opacity)
     width: w + flare * 2
     height: h
     z: -1
