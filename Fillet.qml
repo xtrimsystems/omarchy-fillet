@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 
 // Third-party widgets only get a facade of the bar, but this item is rendered
 // inside the bar's scene, so it can walk up to the bar window and down to
@@ -29,7 +30,7 @@ Item {
     readonly property string barPos: bar ? String(bar.position) : "top"
     readonly property bool horizontalBar: barPos === "top" || barPos === "bottom"
     readonly property var barWindow: root.QsWindow.window
-    readonly property int lineWidth: Math.max(1, Border.top(Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))))
+    readonly property int lineWidth: Math.max(1, Border.top(Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))))
     property var patched: []
 
     function setting(name, fallback) {
@@ -477,7 +478,7 @@ Item {
     PanelWindow {
         screen: root.barWindow ? root.barWindow.screen : null
         visible: root.barEdge && root.horizontalBar && root.barWindow !== null
-        color: Color.popups.border
+        color: Commons.Color.popups.border
         exclusionMode: ExclusionMode.Ignore
         implicitHeight: root.lineWidth
 

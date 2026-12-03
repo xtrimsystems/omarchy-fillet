@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 
 // Painted behind a popup's card: square along the bar, curving out into it at
 // both ends, rounded only on the exposed corners, outlined only on the
@@ -13,8 +14,8 @@ Item {
     property int seamRadius: 12
     property int strokeWidth: 2
     property bool detached: false
-    property color fillColor: Color.popups.background
-    property color strokeColor: Color.popups.border
+    property color fillColor: Commons.Color.popups.background
+    property color strokeColor: Commons.Color.popups.border
 
     readonly property string barPos: panel && panel.barPos ? String(panel.barPos) : "top"
     readonly property bool connectors: barPos === "top" || barPos === "bottom"
