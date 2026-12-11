@@ -354,6 +354,7 @@ Item {
                 root.placeMenu(win, card)
             }
             win.visibleChanged.connect(menuPlace)
+            win.cardTopChanged.connect(menuPlace)
             if (parts.dismiss) menuHover = menuHoverArea.createObject(parts.dismiss, { win: win })
         }
         styleMenu(card, parts.scrim)
@@ -376,7 +377,7 @@ Item {
     // was, and the stock binding cannot be recreated from outside the menu.
     function placeMenu(win, card) {
         var barSize = root.bar ? root.bar.barSize : 0
-        if (root.barPos === "top" && win.cardTop < 0) win.cardTop = barSize
+        if (root.barPos === "top" && win.cardTop !== barSize) win.cardTop = barSize
         if (root.barPos === "bottom" && card.parent) {
             card.anchors.bottom = card.parent.bottom
             card.anchors.bottomMargin = barSize
@@ -411,7 +412,10 @@ Item {
     // styled the menu, put the stock look back; a surviving instance restores
     // the fillet on its next sweep.
     function unhookMenu() {
-        if (menuWin && menuPlace) menuWin.visibleChanged.disconnect(menuPlace)
+        if (menuWin && menuPlace) {
+            menuWin.visibleChanged.disconnect(menuPlace)
+            menuWin.cardTopChanged.disconnect(menuPlace)
+        }
         if (menuHover) menuHover.destroy()
         if (menuCard) {
             if (menuCard.parent) menuCard.anchors.horizontalCenter = menuCard.parent.horizontalCenter
